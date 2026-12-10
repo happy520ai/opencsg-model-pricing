@@ -1,7 +1,7 @@
 # OpenCSG 可调模型与价格（实测快照）
 
-核查日期：2026-12-07　来源：`https://ai.space.opencsg.com/v1/models`（免登录 GET）
-重放方式：`curl -s https://ai.space.opencsg.com/v1/models`　本次返回 **25** 条，其中 **21** 条带输入价。
+核查日期：2026-12-10　来源：`https://ai.space.opencsg.com/v1/models`（免登录 GET）
+重放方式：`curl -s https://ai.space.opencsg.com/v1/models`　本次返回 **24** 条，其中 **20** 条带输入价。
 
 | 模型 id | 输入 元/百万 token | 输出 元/百万 token | 上游仓库 |
 |---|---|---|---|
@@ -12,7 +12,6 @@
 | qwen3-rerank | 0.55 | 0.55 | Qwen/Qwen3-Reranker-8B |
 | glm-5.3-flash | 0.88 | 3.08 | zai-org/GLM-5.3-Flash |
 | qwen3.8-flash | 0.88 | 2.97 | Qwen/Qwen3.8-Flash |
-| JasonChiang1916/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF | 1 | 4 | - |
 | lyhtest/Qwen3-0.6B | 1 | 2 | - |
 | deepseek-v4.1-flash-1017 | 1.1 | 4.4 | deepseek-ai/DeepSeek-V4.1-Flash-1017 |
 | MiniMax-M2.5 | 2.31 | 9.24 | MiniMaxAI/MiniMax-M2.5 |
