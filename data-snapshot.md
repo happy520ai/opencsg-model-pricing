@@ -1,11 +1,13 @@
 # OpenCSG 可调模型与价格（实测快照）
 
-核查日期：2026-12-16　来源：`https://ai.space.opencsg.com/v1/models`（免登录 GET）
-重放方式：`curl -s https://ai.space.opencsg.com/v1/models`　本次返回 **19** 条，其中 **15** 条带输入价。
+核查日期：2026-12-17　来源：`https://ai.space.opencsg.com/v1/models`（免登录 GET）
+重放方式：`curl -s https://ai.space.opencsg.com/v1/models`　本次返回 **21** 条，其中 **17** 条带输入价。
 
 | 模型 id | 输入 元/百万 token | 输出 元/百万 token | 上游仓库 |
 |---|---|---|---|
+| xxxx/Qwen-Image-2512 | 0 | 0 | - |
 | text-embedding-3-small | 0.16 | 0.16 | - |
+| xxxx/Agentic-27B | 0.35 | 1 | - |
 | qwen3-rerank | 0.55 | 0.55 | Qwen/Qwen3-Reranker-8B |
 | glm-5.3-flash | 0.88 | 3.08 | zai-org/GLM-5.3-Flash |
 | qwen3.8-flash | 0.88 | 2.97 | Qwen/Qwen3.8-Flash |
