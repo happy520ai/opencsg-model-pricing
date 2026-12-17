@@ -1,9 +1,11 @@
 {
-  "checked_at": "2026-12-17T05:05:28.571Z",
+  "checked_at": "2026-12-17T08:35:52.054Z",
   "state": "unknown",
   "why": "无收官 banner 也无在期邀请活动，不能推断额度是否可用",
   "evidence": [],
-  "notes": [],
+  "notes": [
+    "部分接口读取失败，判据只基于拿到的那半边：broadcasts: HTTP 503"
+  ],
   "sources": [
     "https://opencsg.com/api/v1/broadcasts/active",
     "https://opencsg.com/internal_api/campaigns?page=1&per=50&tag_name="
