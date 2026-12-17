@@ -45,12 +45,41 @@ jobs:
       # 所以"每日重生成"其实是"从未重生成"：图会停在写它那天的数字，而图片里的数字
       # grep 读不到、CI 看不见，正是最不容易被发现的那种腐烂。
       - name: Regenerate share cards from today's readings
+        id: cards
+        continue-on-error: true
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core
           python3 -m pip install --quiet pillow
-          python3 make-og-image.py
-          python3 make-audit-og.py
+          set -o pipefail
+          python3 make-og-image.py 2>&1 | tee cards.log
+          python3 make-audit-og.py 2>&1 | tee -a cards.log
+
+      # 分享卡失败不该拖停数据提交：当天读数照常落库，卡片的事单独开 issue 找人。
+      # 守护逻辑（make-audit-og.py 的 REFUSED）一个字不改，卡片口径也不改。
+      - name: Open an issue when the share cards could not be regenerated
+        if: steps.cards.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: "分享卡未能按今日读数重生成（数据已照常提交）"
+        run: |
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "in:title $TITLE" --json number --jq '. | length')
+          if [ "$existing" != "0" ]; then
+            echo "已有开着的分享卡 issue，跳过重复创建"
+            exit 0
+          fi
+          {
+            echo "### 分享卡步骤输出"
+            echo '```'
+            cat cards.log
+            echo '```'
+            echo
+            echo "今日读数已照常提交，但 \`og-image.png\` / \`audit-og.png\` 没有按今天的数字重画。"
+            echo "最常见的原因是 \`make-audit-og.py\` 的守护：有家数落在 ERR/UNKNOWN，分母不成立就拒绝出图。"
+            echo "请先看 \`gateway-readings.json\` 里 verdict 为不可判的那家，再决定是修数据源还是改卡片口径。"
+          } > cards.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file cards.md
 
       - name: Commit snapshot if it moved
         run: |
