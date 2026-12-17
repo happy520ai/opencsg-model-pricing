@@ -191,7 +191,11 @@ jobs:
           KEY=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | cut -d. -f1)
           if [ -z "$KEY" ]; then echo "REFUSED: 找不到 IndexNow key 文件"; exit 1; fi
           LIST=$(for u in $INDEXNOW_URLS; do printf '"%s",' "$u"; done | sed 's/,$//')
-          printf '{"host":"happy520ai.github.io","key":"%s","urlList":[%s]}' "$KEY" "$LIST" > ping.json
+          # 项目页的 key 文件部署在 /opencsg-model-pricing/ 下，不在主机根。不给 keyLocation，
+          # IndexNow 会去 https://happy520ai.github.io/<key>.txt 找，404 之后回 403
+          # UserForbiddedToAccessSite（2026-12-17 实测），这一步就永远红。
+          KEYLOC="https://happy520ai.github.io/opencsg-model-pricing/$KEY.txt"
+          printf '{"host":"happy520ai.github.io","key":"%s","keyLocation":"%s","urlList":[%s]}' "$KEY" "$KEYLOC" "$LIST" > ping.json
           code=$(curl -s -o ping-resp.txt -w '%{http_code}' --max-time 30 \
             -X POST -H "Content-Type: application/json; charset=utf-8" \
             --data @ping.json https://api.indexnow.org/indexnow)
