@@ -34,9 +34,9 @@ MiniMax：AUTH
     <link href="https://happy520ai.github.io/opencsg-model-pricing/" />
     <updated>2026-12-17T00:00:00Z</updated>
     <content type="text">OpenCSG /v1/models 免登录重放（2026-12-17）：
-- 模型清单：免登录返回 21 条，其中 17 条公布输入单价
+- 模型清单：免登录返回 22 条，其中 18 条公布输入单价
 - 输入价区间：0 – 22 元/百万 token（最低 `xxxx/Qwen-Image-2512`，最高 `kimi-k3`）
-- 接口 `tasks` 标了 `text-generation` 的 14 条中，最低输入价 0.35 元/百万 token（`xxxx/Agentic-27B` 并列）
+- 接口 `tasks` 标了 `text-generation` 的 15 条中，最低输入价 0.35 元/百万 token（`xxxx/Agentic-27B` 并列）
 
 重放：curl -s https://ai.space.opencsg.com/v1/models　清单会实时上下架，引用前请自行复核。</content>
   </entry>
