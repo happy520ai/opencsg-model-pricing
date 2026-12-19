@@ -11,7 +11,7 @@
 
 <!--FACTS:START-->
 以下三行由 `refresh-model-table.mjs` 对着实时接口重放后生成，不是手抄：
-- 模型清单：免登录返回 21 条，其中 17 条公布输入单价
+- 模型清单：免登录返回 23 条，其中 17 条公布输入单价
 - 输入价区间：0 – 22 元/百万 token（最低 `xxxx/Qwen-Image-2512`，最高 `kimi-k3`）
 - 接口 `tasks` 标了 `text-generation` 的 14 条中，最低输入价 0.35 元/百万 token（`xxxx/Agentic-27B` 并列）
 <!--FACTS:END-->
